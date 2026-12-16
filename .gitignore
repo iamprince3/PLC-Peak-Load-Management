@@ -1,0 +1,16 @@
+# CODESYS per-machine and generated state
+*.opt
+*.compileinfo
+*.bootinfo
+*.bootinfo_guids
+*.precompilecache
+*.project~*
+*.project.bak
+*.tmp
+*.log
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+Thumbs.db
+

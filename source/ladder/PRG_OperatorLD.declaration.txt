@@ -1,0 +1,17 @@
+PROGRAM PRG_OperatorLD
+VAR
+    xStartPB : BOOL;
+    xStopPB  : BOOL;
+    xResetPB : BOOL;
+    xStepPB  : BOOL;
+
+    StartEdge : R_TRIG;
+    StepEdge  : R_TRIG;
+
+    xStartPulse : BOOL;
+    xStepPulse  : BOOL;
+
+    xRunCmd   : BOOL;
+    xResetCmd : BOOL;
+    xStepCmd  : BOOL;
+END_VAR

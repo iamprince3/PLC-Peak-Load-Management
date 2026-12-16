@@ -1,0 +1,25 @@
+Project Settings
+Device
+  Plc Logic
+    Application
+      Library Manager
+      PLC_PRG
+      Task Configuration
+        MainTask
+          PLC_PRG
+        VISU_TASK
+          VisuElems.Visu_Prg
+      FB_AnalogMeter
+      FB_PeakScenario
+      PRG_Experiment
+      PRG_OperatorLD
+      PRG_Diagnostics
+      VISU_EnergyManagement
+      Visualization Manager
+        WebVisu
+        TargetVisu
+      TRACE_PeakDemand
+      __VisualizationStyle
+GlobalTextList
+Library Manager
+__VisualizationStyle

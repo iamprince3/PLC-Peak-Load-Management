@@ -1,0 +1,2356 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 5" creationDateTime="2026-12-16T11:56:50.8596601" />
+  <contentHeader name="PLC_Peak_Load_Management.project" modificationDateTime="2026-12-16T11:48:20.9885258">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="aRaw">
+              <type>
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="10000" />
+                  </value>
+                  <value>
+                    <simpleValue value="10000" />
+                  </value>
+                  <value>
+                    <simpleValue value="10000" />
+                  </value>
+                  <value>
+                    <simpleValue value="10000" />
+                  </value>
+                  <value>
+                    <simpleValue value="10000" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Simulated meter inputs</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aRatedKW">
+              <type>
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="250.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="180.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="200.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="120.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="100.0" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Department rated power</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aPowerKW">
+              <type>
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Individual measured power</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aMeter">
+              <type>
+                <array>
+                  <dimension lower="1" upper="5" />
+                  <baseType>
+                    <derived name="FB_AnalogMeter" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Five independent meter instances</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rTotalDemandKW">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Demand monitoring</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rDemandLimitKW">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="700.0" />
+              </initialValue>
+            </variable>
+            <variable name="rExcessDemandKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rSumKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="xDemandValid">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Diagnostic signals</xhtml>
+              </documentation>
+            </variable>
+            <variable name="xMeterFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xOverLimit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+
+VAR
+
+    // Simulated meter inputs
+    aRaw : ARRAY[1..5] OF INT :=
+        [10000, 10000, 10000, 10000, 10000];
+
+    // Department rated power
+    aRatedKW : ARRAY[1..5] OF REAL :=
+        [250.0, 180.0, 200.0, 120.0, 100.0];
+
+    // Individual measured power
+    aPowerKW : ARRAY[1..5] OF REAL;
+
+    // Five independent meter instances
+    aMeter : ARRAY[1..5] OF FB_AnalogMeter;
+
+    // Demand monitoring
+    rTotalDemandKW : REAL;
+    rDemandLimitKW : REAL := 700.0;
+    rExcessDemandKW : REAL;
+    rSumKW : REAL;
+
+    // Diagnostic signals
+    xDemandValid : BOOL;
+    xMeterFault : BOOL;
+    xOverLimit : BOOL;
+
+    i : INT;
+
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">rSumKW := 0.0;
+xDemandValid := TRUE;
+
+
+// Calculate individual department power
+
+FOR i := 1 TO 5 DO
+
+    aMeter[i](
+        iRaw := aRaw[i],
+        rRatedKW := aRatedKW[i]
+    );
+
+    aPowerKW[i] := aMeter[i].rMeasuredKW;
+
+    IF aMeter[i].xValid THEN
+
+        rSumKW := rSumKW + aPowerKW[i];
+
+    ELSE
+
+        xDemandValid := FALSE;
+
+    END_IF;
+
+END_FOR;
+
+
+// Validate total demand
+
+xMeterFault := NOT xDemandValid;
+
+
+// Calculate demand status
+
+IF xDemandValid THEN
+
+    rTotalDemandKW := rSumKW;
+
+    xOverLimit :=
+        rTotalDemandKW &gt; rDemandLimitKW;
+
+    rExcessDemandKW :=
+        MAX(
+            0.0,
+            rTotalDemandKW - rDemandLimitKW
+        );
+
+ELSE
+
+    rTotalDemandKW := -1.0;
+    rExcessDemandKW := -1.0;
+    xOverLimit := FALSE;
+
+END_IF;
+// Integrated peak demand experiment
+// Operator ladder logic
+PRG_OperatorLD();
+
+// Peak load management
+PRG_Experiment();
+
+// System diagnostics
+PRG_Diagnostics();
+
+// Execute peak load management
+PRG_Experiment();
+
+
+// Execute system diagnostics
+PRG_Diagnostics();</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+
+VAR
+
+    // Simulated meter inputs
+    aRaw : ARRAY[1..5] OF INT :=
+        [10000, 10000, 10000, 10000, 10000];
+
+    // Department rated power
+    aRatedKW : ARRAY[1..5] OF REAL :=
+        [250.0, 180.0, 200.0, 120.0, 100.0];
+
+    // Individual measured power
+    aPowerKW : ARRAY[1..5] OF REAL;
+
+    // Five independent meter instances
+    aMeter : ARRAY[1..5] OF FB_AnalogMeter;
+
+    // Demand monitoring
+    rTotalDemandKW : REAL;
+    rDemandLimitKW : REAL := 700.0;
+    rExcessDemandKW : REAL;
+    rSumKW : REAL;
+
+    // Diagnostic signals
+    xDemandValid : BOOL;
+    xMeterFault : BOOL;
+    xOverLimit : BOOL;
+
+    i : INT;
+
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_AnalogMeter" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="iRaw">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="rRatedKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_AnalogMeter
+
+VAR_INPUT
+    iRaw : INT;
+    rRatedKW : REAL;
+END_VAR
+
+VAR_OUTPUT
+    rMeasuredKW : REAL;
+    xValid : BOOL;
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="rMeasuredKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="xValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_AnalogMeter
+
+VAR_INPUT
+    iRaw : INT;
+    rRatedKW : REAL;
+END_VAR
+
+VAR_OUTPUT
+    rMeasuredKW : REAL;
+    xValid : BOOL;
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">xValid := (iRaw &gt;= 0)
+          AND (iRaw &lt;= 10000)
+          AND (rRatedKW &gt; 0.0);
+
+IF xValid THEN
+
+    rMeasuredKW :=
+        (INT_TO_REAL(iRaw) / 10000.0)
+        * rRatedKW;
+
+ELSE
+
+    rMeasuredKW := -1.0;
+
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_AnalogMeter
+
+VAR_INPUT
+    iRaw : INT;
+    rRatedKW : REAL;
+END_VAR
+
+VAR_OUTPUT
+    rMeasuredKW : REAL;
+    xValid : BOOL;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_PeakScenario" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTick">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="iMode">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="rLimitKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="aRatedKW">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aProtected">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aArrival">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PeakScenario
+
+VAR_INPUT
+    xReset : BOOL;
+    xTick : BOOL;
+    iMode : INT;
+
+    rLimitKW : REAL;
+
+    aRatedKW : ARRAY[1..20] OF REAL;
+    aProtected : ARRAY[1..20] OF BOOL;
+    aArrival : ARRAY[1..20] OF BOOL;
+END_VAR
+
+VAR_OUTPUT
+
+    aOn : ARRAY[1..20] OF BOOL;
+    aPowerKW : ARRAY[1..20] OF REAL;
+    aPending : ARRAY[1..20] OF DINT;
+
+    rDemandKW : REAL;
+    rPeakKW : REAL;
+    rPeak15mKW : REAL;
+
+    rRequestedKWh : REAL;
+    rDeliveredKWh : REAL;
+    rPendingKWh : REAL;
+
+    rCompletionPct : REAL;
+    rBalanceErrorKWh : REAL;
+
+    nPendingTotal : DINT;
+    nWaitJobMinutes : DINT;
+    nViolationMinutes : DINT;
+
+    xOverLimit : BOOL;
+    xInfeasible : BOOL;
+    xBalanceOK : BOOL;
+
+END_VAR
+
+VAR
+
+    aMeter : ARRAY[1..20] OF FB_AnalogMeter;
+    aTried : ARRAY[1..20] OF BOOL;
+
+    i : INT;
+    iPass : INT;
+    iPick : INT;
+    iRaw : INT;
+
+    rScore : REAL;
+    rBestScore : REAL;
+    rSelectedKW : REAL;
+
+    rBlockSum : REAL;
+    nBlockSamples : INT;
+
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="aOn">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aPowerKW">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aPending">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <DINT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="rDemandKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rPeakKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rPeak15mKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rRequestedKWh">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rDeliveredKWh">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rPendingKWh">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rCompletionPct">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rBalanceErrorKWh">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="nPendingTotal">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="nWaitJobMinutes">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="nViolationMinutes">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="xOverLimit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xInfeasible">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xBalanceOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PeakScenario
+
+VAR_INPUT
+    xReset : BOOL;
+    xTick : BOOL;
+    iMode : INT;
+
+    rLimitKW : REAL;
+
+    aRatedKW : ARRAY[1..20] OF REAL;
+    aProtected : ARRAY[1..20] OF BOOL;
+    aArrival : ARRAY[1..20] OF BOOL;
+END_VAR
+
+VAR_OUTPUT
+
+    aOn : ARRAY[1..20] OF BOOL;
+    aPowerKW : ARRAY[1..20] OF REAL;
+    aPending : ARRAY[1..20] OF DINT;
+
+    rDemandKW : REAL;
+    rPeakKW : REAL;
+    rPeak15mKW : REAL;
+
+    rRequestedKWh : REAL;
+    rDeliveredKWh : REAL;
+    rPendingKWh : REAL;
+
+    rCompletionPct : REAL;
+    rBalanceErrorKWh : REAL;
+
+    nPendingTotal : DINT;
+    nWaitJobMinutes : DINT;
+    nViolationMinutes : DINT;
+
+    xOverLimit : BOOL;
+    xInfeasible : BOOL;
+    xBalanceOK : BOOL;
+
+END_VAR
+
+VAR
+
+    aMeter : ARRAY[1..20] OF FB_AnalogMeter;
+    aTried : ARRAY[1..20] OF BOOL;
+
+    i : INT;
+    iPass : INT;
+    iPick : INT;
+    iRaw : INT;
+
+    rScore : REAL;
+    rBestScore : REAL;
+    rSelectedKW : REAL;
+
+    rBlockSum : REAL;
+    nBlockSamples : INT;
+
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+          <localVars>
+            <variable name="aMeter">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <derived name="FB_AnalogMeter" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aTried">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iPass">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iPick">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iRaw">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="rScore">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rBestScore">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rSelectedKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rBlockSum">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="nBlockSamples">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PeakScenario
+
+VAR_INPUT
+    xReset : BOOL;
+    xTick : BOOL;
+    iMode : INT;
+
+    rLimitKW : REAL;
+
+    aRatedKW : ARRAY[1..20] OF REAL;
+    aProtected : ARRAY[1..20] OF BOOL;
+    aArrival : ARRAY[1..20] OF BOOL;
+END_VAR
+
+VAR_OUTPUT
+
+    aOn : ARRAY[1..20] OF BOOL;
+    aPowerKW : ARRAY[1..20] OF REAL;
+    aPending : ARRAY[1..20] OF DINT;
+
+    rDemandKW : REAL;
+    rPeakKW : REAL;
+    rPeak15mKW : REAL;
+
+    rRequestedKWh : REAL;
+    rDeliveredKWh : REAL;
+    rPendingKWh : REAL;
+
+    rCompletionPct : REAL;
+    rBalanceErrorKWh : REAL;
+
+    nPendingTotal : DINT;
+    nWaitJobMinutes : DINT;
+    nViolationMinutes : DINT;
+
+    xOverLimit : BOOL;
+    xInfeasible : BOOL;
+    xBalanceOK : BOOL;
+
+END_VAR
+
+VAR
+
+    aMeter : ARRAY[1..20] OF FB_AnalogMeter;
+    aTried : ARRAY[1..20] OF BOOL;
+
+    i : INT;
+    iPass : INT;
+    iPick : INT;
+    iRaw : INT;
+
+    rScore : REAL;
+    rBestScore : REAL;
+    rSelectedKW : REAL;
+
+    rBlockSum : REAL;
+    nBlockSamples : INT;
+
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// RESET ALL SIMULATION DATA
+
+IF xReset THEN
+
+    FOR i := 1 TO 20 DO
+
+        aOn[i] := FALSE;
+        aPowerKW[i] := 0.0;
+        aPending[i] := 0;
+        aTried[i] := FALSE;
+
+    END_FOR;
+
+    rDemandKW := 0.0;
+    rPeakKW := 0.0;
+    rPeak15mKW := 0.0;
+
+    rRequestedKWh := 0.0;
+    rDeliveredKWh := 0.0;
+    rPendingKWh := 0.0;
+
+    rCompletionPct := 0.0;
+    rBalanceErrorKWh := 0.0;
+
+    nPendingTotal := 0;
+    nWaitJobMinutes := 0;
+    nViolationMinutes := 0;
+
+    rBlockSum := 0.0;
+    nBlockSamples := 0;
+
+    xOverLimit := FALSE;
+    xInfeasible := FALSE;
+    xBalanceOK := TRUE;
+
+
+// EXECUTE ONE SIMULATED MINUTE
+
+ELSIF xTick THEN
+
+    rSelectedKW := 0.0;
+    rDemandKW := 0.0;
+
+
+// NETWORK 01 - WORKLOAD REGISTRATION
+
+    FOR i := 1 TO 20 DO
+
+        aOn[i] := FALSE;
+        aTried[i] := FALSE;
+
+        IF aArrival[i] THEN
+
+            rRequestedKWh :=
+                rRequestedKWh + aRatedKW[i] / 60.0;
+
+            IF NOT aProtected[i] THEN
+                aPending[i] := aPending[i] + 1;
+            END_IF;
+
+        END_IF;
+
+
+// NETWORK 02 - PROTECTED LOADS
+
+        IF aProtected[i] AND aArrival[i] THEN
+
+            aOn[i] := TRUE;
+
+            rSelectedKW :=
+                rSelectedKW + aRatedKW[i];
+
+        END_IF;
+
+    END_FOR;
+
+    xInfeasible := rSelectedKW &gt; rLimitKW;
+
+
+// NETWORK 03 - BASELINE CONTROLLER
+
+    IF iMode = 0 THEN
+
+        FOR i := 1 TO 20 DO
+
+            IF NOT aProtected[i]
+               AND (aPending[i] &gt; 0) THEN
+
+                aOn[i] := TRUE;
+
+                rSelectedKW :=
+                    rSelectedKW + aRatedKW[i];
+
+            END_IF;
+
+        END_FOR;
+
+
+// NETWORK 04 - OPTIMIZED CONTROLLER
+
+    ELSE
+
+        FOR iPass := 1 TO 20 DO
+
+            iPick := 0;
+            rBestScore := -1000000.0;
+
+            FOR i := 1 TO 20 DO
+
+                IF NOT aProtected[i]
+                   AND NOT aTried[i]
+                   AND (aPending[i] &gt; 0) THEN
+
+                    // Fixed priority
+                    rScore := INT_TO_REAL(21 - i);
+
+                    // Adaptive backlog priority
+                    IF iMode = 2 THEN
+
+                        rScore := rScore
+                            + 10.0
+                            * DINT_TO_REAL(aPending[i]);
+
+                    END_IF;
+
+                    IF rScore &gt; rBestScore THEN
+
+                        rBestScore := rScore;
+                        iPick := i;
+
+                    END_IF;
+
+                END_IF;
+
+            END_FOR;
+
+
+// NETWORK 05 - CAPACITY CHECK
+
+            IF iPick &gt; 0 THEN
+
+                aTried[iPick] := TRUE;
+
+                IF NOT xInfeasible
+                   AND (
+                       rSelectedKW
+                       + aRatedKW[iPick]
+                       &lt;= rLimitKW
+                   ) THEN
+
+                    aOn[iPick] := TRUE;
+
+                    rSelectedKW :=
+                        rSelectedKW
+                        + aRatedKW[iPick];
+
+                END_IF;
+
+            END_IF;
+
+        END_FOR;
+
+    END_IF;
+
+
+// NETWORK 06 - VIRTUAL METER MEASUREMENT
+
+    FOR i := 1 TO 20 DO
+
+        IF aOn[i] THEN
+
+            iRaw := 10000;
+
+            IF NOT aProtected[i] THEN
+                aPending[i] := aPending[i] - 1;
+            END_IF;
+
+        ELSE
+
+            iRaw := 0;
+
+        END_IF;
+
+        aMeter[i](
+            iRaw := iRaw,
+            rRatedKW := aRatedKW[i]
+        );
+
+        aPowerKW[i] := aMeter[i].rMeasuredKW;
+
+        rDemandKW :=
+            rDemandKW + aPowerKW[i];
+
+    END_FOR;
+
+
+// NETWORK 07 - DEMAND AND ENERGY METRICS
+
+    rPeakKW := MAX(rPeakKW, rDemandKW);
+
+    rDeliveredKWh :=
+        rDeliveredKWh + rDemandKW / 60.0;
+
+    xOverLimit := rDemandKW &gt; rLimitKW;
+
+    IF xOverLimit THEN
+
+        nViolationMinutes :=
+            nViolationMinutes + 1;
+
+    END_IF;
+
+
+// NETWORK 08 - 15-MINUTE BLOCK DEMAND
+
+    rBlockSum := rBlockSum + rDemandKW;
+    nBlockSamples := nBlockSamples + 1;
+
+    IF nBlockSamples &gt;= 15 THEN
+
+        rPeak15mKW := MAX(
+            rPeak15mKW,
+            rBlockSum / 15.0
+        );
+
+        rBlockSum := 0.0;
+        nBlockSamples := 0;
+
+    END_IF;
+
+
+// NETWORK 09 - PENDING WORKLOAD ANALYSIS
+
+    rPendingKWh := 0.0;
+    nPendingTotal := 0;
+
+    FOR i := 1 TO 20 DO
+
+        nPendingTotal :=
+            nPendingTotal + aPending[i];
+
+        rPendingKWh :=
+            rPendingKWh
+            + DINT_TO_REAL(aPending[i])
+            * aRatedKW[i] / 60.0;
+
+    END_FOR;
+
+    nWaitJobMinutes :=
+        nWaitJobMinutes + nPendingTotal;
+
+
+// NETWORK 10 - COMPLETION AND CONSERVATION
+
+    IF rRequestedKWh &gt; 0.0 THEN
+
+        rCompletionPct :=
+            100.0
+            * rDeliveredKWh
+            / rRequestedKWh;
+
+    END_IF;
+
+    rBalanceErrorKWh :=
+        rRequestedKWh
+        - rDeliveredKWh
+        - rPendingKWh;
+
+    xBalanceOK :=
+        ABS(rBalanceErrorKWh) &lt; 0.02;
+
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_PeakScenario
+
+VAR_INPUT
+    xReset : BOOL;
+    xTick : BOOL;
+    iMode : INT;
+
+    rLimitKW : REAL;
+
+    aRatedKW : ARRAY[1..20] OF REAL;
+    aProtected : ARRAY[1..20] OF BOOL;
+    aArrival : ARRAY[1..20] OF BOOL;
+END_VAR
+
+VAR_OUTPUT
+
+    aOn : ARRAY[1..20] OF BOOL;
+    aPowerKW : ARRAY[1..20] OF REAL;
+    aPending : ARRAY[1..20] OF DINT;
+
+    rDemandKW : REAL;
+    rPeakKW : REAL;
+    rPeak15mKW : REAL;
+
+    rRequestedKWh : REAL;
+    rDeliveredKWh : REAL;
+    rPendingKWh : REAL;
+
+    rCompletionPct : REAL;
+    rBalanceErrorKWh : REAL;
+
+    nPendingTotal : DINT;
+    nWaitJobMinutes : DINT;
+    nViolationMinutes : DINT;
+
+    xOverLimit : BOOL;
+    xInfeasible : BOOL;
+    xBalanceOK : BOOL;
+
+END_VAR
+
+VAR
+
+    aMeter : ARRAY[1..20] OF FB_AnalogMeter;
+    aTried : ARRAY[1..20] OF BOOL;
+
+    i : INT;
+    iPass : INT;
+    iPick : INT;
+    iRaw : INT;
+
+    rScore : REAL;
+    rBestScore : REAL;
+    rSelectedKW : REAL;
+
+    rBlockSum : REAL;
+    nBlockSamples : INT;
+
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Experiment" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xRun">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator commands</xhtml>
+              </documentation>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStepRequest">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="fbStep">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="xTick">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Experiment status</xhtml>
+              </documentation>
+            </variable>
+            <variable name="xFinished">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xConfigError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="nMinute">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="rNextLimitKW">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="700.0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Demand configuration</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rActiveLimitKW">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="700.0" />
+              </initialValue>
+            </variable>
+            <variable name="aRatedKW">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <REAL />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="80.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="70.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="60.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="40.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="60.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="50.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="40.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="30.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="80.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="60.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="40.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="20.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="45.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="35.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="25.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="15.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="40.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="30.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="20.0" />
+                  </value>
+                  <value>
+                    <simpleValue value="10.0" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Original 20 industrial loads</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aProtected">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="TRUE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                  <value>
+                    <simpleValue value="FALSE" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Protected load classification</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aArrival">
+              <type>
+                <array>
+                  <dimension lower="1" upper="20" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="Baseline">
+              <type>
+                <derived name="FB_PeakScenario" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Three independent controllers</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Priority">
+              <type>
+                <derived name="FB_PeakScenario" />
+              </type>
+            </variable>
+            <variable name="Adaptive">
+              <type>
+                <derived name="FB_PeakScenario" />
+              </type>
+            </variable>
+            <variable name="rPriorityReductionPct">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Comparative analytics</xhtml>
+              </documentation>
+            </variable>
+            <variable name="rAdaptiveReductionPct">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="xAllBalancesOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Experiment
+VAR
+    // Operator commands
+    xRun : BOOL;
+    xReset : BOOL;
+    xStepRequest : BOOL;
+
+    fbStep : R_TRIG;
+
+    // Experiment status
+    xTick : BOOL;
+    xFinished : BOOL;
+    xConfigError : BOOL;
+
+    nMinute : INT := 0;
+    i : INT;
+
+    // Demand configuration
+    rNextLimitKW : REAL := 700.0;
+    rActiveLimitKW : REAL := 700.0;
+
+    // Original 20 industrial loads
+    aRatedKW : ARRAY[1..20] OF REAL :=
+    [
+        80.0, 70.0, 60.0, 40.0,
+        60.0, 50.0, 40.0, 30.0,
+        80.0, 60.0, 40.0, 20.0,
+        45.0, 35.0, 25.0, 15.0,
+        40.0, 30.0, 20.0, 10.0
+    ];
+
+    // Protected load classification
+    aProtected : ARRAY[1..20] OF BOOL :=
+    [
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE
+    ];
+
+    aArrival : ARRAY[1..20] OF BOOL;
+
+    // Three independent controllers
+    Baseline : FB_PeakScenario;
+    Priority : FB_PeakScenario;
+    Adaptive : FB_PeakScenario;
+
+    // Comparative analytics
+    rPriorityReductionPct : REAL;
+    rAdaptiveReductionPct : REAL;
+    xAllBalancesOK : BOOL;
+
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ==========================================
+// SECTION 01 - OPERATOR COMMAND INTERFACE
+// ==========================================
+
+xReset := PRG_OperatorLD.xResetPB;
+
+xRun :=
+    PRG_OperatorLD.xRunCmd AND
+    NOT xFinished AND
+    NOT xReset;
+
+xStepRequest :=
+    PRG_OperatorLD.xStepPulse AND
+    NOT PRG_OperatorLD.xRunCmd AND
+    NOT PRG_OperatorLD.xStopPB AND
+    NOT PRG_OperatorLD.xResetPB;
+
+
+// ==========================================
+// SECTION 02 - RESET MANAGEMENT
+// ==========================================
+
+IF xReset THEN
+
+    nMinute := 0;
+
+    xFinished := FALSE;
+
+    xRun := FALSE;
+
+    rActiveLimitKW := rNextLimitKW;
+
+END_IF;
+
+
+// ==========================================
+// SECTION 03 - CONFIGURATION VALIDATION
+// ==========================================
+
+xConfigError :=
+    rActiveLimitKW &lt;= 0.0;
+
+IF xConfigError THEN
+
+    xRun := FALSE;
+
+END_IF;
+
+
+// ==========================================
+// SECTION 04 - SINGLE STEP DETECTION
+// ==========================================
+
+fbStep(CLK := xStepRequest);
+
+
+// ==========================================
+// SECTION 05 - SIMULATION CLOCK
+// ==========================================
+
+xTick :=
+    NOT xReset AND
+    NOT xFinished AND
+    NOT xConfigError AND
+    (nMinute &lt; 60) AND
+    (xRun OR fbStep.Q);
+
+
+IF xTick THEN
+
+    nMinute := nMinute + 1;
+
+END_IF;
+
+
+// ==========================================
+// SECTION 06 - COMMON WORKLOAD GENERATOR
+// ==========================================
+
+FOR i := 1 TO 20 DO
+
+    aArrival[i] :=
+        xTick AND
+        (
+            aProtected[i]
+
+            OR
+
+            (
+                (nMinute &gt;= 1) AND
+                (nMinute &lt;= 15)
+            )
+
+            OR
+
+            (
+                (nMinute &gt;= 31) AND
+                (nMinute &lt;= 45)
+            )
+        );
+
+END_FOR;
+
+
+// ==========================================
+// SECTION 07 - BASELINE CONTROLLER
+// ==========================================
+
+Baseline(
+    xReset := xReset,
+    xTick := xTick,
+    iMode := 0,
+    rLimitKW := rActiveLimitKW,
+    aRatedKW := aRatedKW,
+    aProtected := aProtected,
+    aArrival := aArrival
+);
+
+
+// ==========================================
+// SECTION 08 - FIXED PRIORITY CONTROLLER
+// ==========================================
+
+Priority(
+    xReset := xReset,
+    xTick := xTick,
+    iMode := 1,
+    rLimitKW := rActiveLimitKW,
+    aRatedKW := aRatedKW,
+    aProtected := aProtected,
+    aArrival := aArrival
+);
+
+
+// ==========================================
+// SECTION 09 - ADAPTIVE CONTROLLER
+// ==========================================
+
+Adaptive(
+    xReset := xReset,
+    xTick := xTick,
+    iMode := 2,
+    rLimitKW := rActiveLimitKW,
+    aRatedKW := aRatedKW,
+    aProtected := aProtected,
+    aArrival := aArrival
+);
+
+
+// ==========================================
+// SECTION 10 - PEAK REDUCTION ANALYTICS
+// ==========================================
+
+IF Baseline.rPeakKW &gt; 0.0 THEN
+
+    rPriorityReductionPct :=
+        100.0 *
+        (
+            Baseline.rPeakKW -
+            Priority.rPeakKW
+        )
+        / Baseline.rPeakKW;
+
+
+    rAdaptiveReductionPct :=
+        100.0 *
+        (
+            Baseline.rPeakKW -
+            Adaptive.rPeakKW
+        )
+        / Baseline.rPeakKW;
+
+ELSE
+
+    rPriorityReductionPct := 0.0;
+
+    rAdaptiveReductionPct := 0.0;
+
+END_IF;
+
+
+// ==========================================
+// SECTION 11 - ENERGY BALANCE VALIDATION
+// ==========================================
+
+xAllBalancesOK :=
+    Baseline.xBalanceOK AND
+    Priority.xBalanceOK AND
+    Adaptive.xBalanceOK;
+
+
+// ==========================================
+// SECTION 12 - EXPERIMENT COMPLETION
+// ==========================================
+
+IF nMinute &gt;= 60 THEN
+
+    xFinished := TRUE;
+
+    xRun := FALSE;
+
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Experiment
+VAR
+    // Operator commands
+    xRun : BOOL;
+    xReset : BOOL;
+    xStepRequest : BOOL;
+
+    fbStep : R_TRIG;
+
+    // Experiment status
+    xTick : BOOL;
+    xFinished : BOOL;
+    xConfigError : BOOL;
+
+    nMinute : INT := 0;
+    i : INT;
+
+    // Demand configuration
+    rNextLimitKW : REAL := 700.0;
+    rActiveLimitKW : REAL := 700.0;
+
+    // Original 20 industrial loads
+    aRatedKW : ARRAY[1..20] OF REAL :=
+    [
+        80.0, 70.0, 60.0, 40.0,
+        60.0, 50.0, 40.0, 30.0,
+        80.0, 60.0, 40.0, 20.0,
+        45.0, 35.0, 25.0, 15.0,
+        40.0, 30.0, 20.0, 10.0
+    ];
+
+    // Protected load classification
+    aProtected : ARRAY[1..20] OF BOOL :=
+    [
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE,
+        TRUE, FALSE, FALSE, FALSE
+    ];
+
+    aArrival : ARRAY[1..20] OF BOOL;
+
+    // Three independent controllers
+    Baseline : FB_PeakScenario;
+    Priority : FB_PeakScenario;
+    Adaptive : FB_PeakScenario;
+
+    // Comparative analytics
+    rPriorityReductionPct : REAL;
+    rAdaptiveReductionPct : REAL;
+    xAllBalancesOK : BOOL;
+
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_OperatorLD" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStartPB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStopPB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetPB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStepPB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="StartEdge">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="StepEdge">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="xStartPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStepPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRunCmd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetCmd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStepCmd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_OperatorLD
+VAR
+    xStartPB : BOOL;
+    xStopPB  : BOOL;
+    xResetPB : BOOL;
+    xStepPB  : BOOL;
+
+    StartEdge : R_TRIG;
+    StepEdge  : R_TRIG;
+
+    xStartPulse : BOOL;
+    xStepPulse  : BOOL;
+
+    xRunCmd   : BOOL;
+    xResetCmd : BOOL;
+    xStepCmd  : BOOL;
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD1-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="4" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStartPB</variable>
+            </contact>
+            <block localId="3" typeName="R_TRIG" instanceName="StartEdge">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CLK">
+                  <connectionPointIn>
+                    <connection refLocalId="4" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes xmlns="" />
+                </data>
+              </addData>
+            </block>
+            <coil localId="5" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStartPulse</variable>
+            </coil>
+            <comment localId="6" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="7">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="9" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStepPB</variable>
+            </contact>
+            <block localId="8" typeName="R_TRIG" instanceName="StepEdge">
+              <position x="0" y="0" />
+              <inputVariables>
+                <variable formalParameter="CLK">
+                  <connectionPointIn>
+                    <connection refLocalId="9" />
+                  </connectionPointIn>
+                </variable>
+              </inputVariables>
+              <inOutVariables />
+              <outputVariables>
+                <variable formalParameter="Q">
+                  <connectionPointOut />
+                </variable>
+              </outputVariables>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                  <CallType xmlns="">functionblock</CallType>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/inputparamtypes" handleUnknown="implementation">
+                  <InputParamTypes xmlns="">BOOL</InputParamTypes>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/outputparamtypes" handleUnknown="implementation">
+                  <OutputParamTypes xmlns="" />
+                </data>
+              </addData>
+            </block>
+            <coil localId="10" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" formalParameter="Q" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStepPulse</variable>
+            </coil>
+            <comment localId="11" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </content>
+            </comment>
+            <vendorElement localId="12">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="13" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStartPulse</variable>
+            </contact>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xRUNCmd</variable>
+            </contact>
+            <contact localId="15" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="13" />
+                <connection refLocalId="14" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStopPB</variable>
+            </contact>
+            <contact localId="16" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xResetPB</variable>
+            </contact>
+            <contact localId="17" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="16" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PRG_Experiment.xFinished</variable>
+            </contact>
+            <contact localId="18" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="17" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PRG_Experiment.xConfigError</variable>
+            </contact>
+            <coil localId="19" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="18" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xRunCmd</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_OperatorLD
+VAR
+    xStartPB : BOOL;
+    xStopPB  : BOOL;
+    xResetPB : BOOL;
+    xStepPB  : BOOL;
+
+    StartEdge : R_TRIG;
+    StepEdge  : R_TRIG;
+
+    xStartPulse : BOOL;
+    xStepPulse  : BOOL;
+
+    xRunCmd   : BOOL;
+    xResetCmd : BOOL;
+    xStepCmd  : BOOL;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Diagnostics" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xAckPB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="fbAck">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="fbNewAlarm">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+            </variable>
+            <variable name="xConfigFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xCapacityAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xDemandAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xMeterAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xBalanceAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xIncompleteAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xAnyAlarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xAlarmLatched">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="nAlarmEpisodes">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="iAlarmCode">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="xReady">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRunning">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xPaused">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Diagnostics
+VAR
+    xAckPB : BOOL;
+
+    fbAck : R_TRIG;
+    fbNewAlarm : R_TRIG;
+
+    xConfigFault : BOOL;
+    xCapacityAlarm : BOOL;
+    xDemandAlarm : BOOL;
+    xMeterAlarm : BOOL;
+    xBalanceAlarm : BOOL;
+    xIncompleteAlarm : BOOL;
+
+    xAnyAlarm : BOOL;
+    xAlarmLatched : BOOL;
+
+    nAlarmEpisodes : DINT;
+    iAlarmCode : INT;
+
+    xReady : BOOL;
+    xRunning : BOOL;
+    xPaused : BOOL;
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// 01. Configuration monitoring
+xConfigFault := PRG_Experiment.xConfigError;
+
+
+// 02. Capacity monitoring
+xCapacityAlarm :=
+    PRG_Experiment.Priority.xInfeasible OR
+    PRG_Experiment.Adaptive.xInfeasible;
+
+
+// 03. Demand violation monitoring
+xDemandAlarm :=
+    PRG_Experiment.Priority.xOverLimit OR
+    PRG_Experiment.Adaptive.xOverLimit;
+
+
+// 04. Independent meter fault detection
+xMeterAlarm := PLC_PRG.xMeterFault;
+
+
+// 05. Energy balance monitoring
+xBalanceAlarm :=
+    (PRG_Experiment.nMinute &gt; 0) AND
+    NOT PRG_Experiment.xAllBalancesOK;
+
+
+// 06. Incomplete workload detection
+xIncompleteAlarm :=
+    PRG_Experiment.xFinished AND
+    (
+        (PRG_Experiment.Priority.nPendingTotal &gt; 0)
+        OR
+        (PRG_Experiment.Adaptive.nPendingTotal &gt; 0)
+    );
+
+
+// 07. Master alarm
+xAnyAlarm :=
+    xConfigFault OR
+    xCapacityAlarm OR
+    xDemandAlarm OR
+    xMeterAlarm OR
+    xBalanceAlarm OR
+    xIncompleteAlarm;
+
+
+// 08. Alarm episode counter
+fbNewAlarm(CLK := xAnyAlarm);
+
+IF fbNewAlarm.Q THEN
+    nAlarmEpisodes := nAlarmEpisodes + 1;
+END_IF;
+
+
+// 09. Alarm acknowledgement
+fbAck(CLK := xAckPB);
+
+IF xAnyAlarm THEN
+    xAlarmLatched := TRUE;
+ELSIF fbAck.Q THEN
+    xAlarmLatched := FALSE;
+END_IF;
+
+
+// 10. Alarm classification
+iAlarmCode := 0;
+
+IF xConfigFault THEN
+    iAlarmCode := 10;
+
+ELSIF xCapacityAlarm THEN
+    iAlarmCode := 20;
+
+ELSIF xDemandAlarm THEN
+    iAlarmCode := 30;
+
+ELSIF xMeterAlarm THEN
+    iAlarmCode := 40;
+
+ELSIF xBalanceAlarm THEN
+    iAlarmCode := 50;
+
+ELSIF xIncompleteAlarm THEN
+    iAlarmCode := 60;
+
+END_IF;
+
+
+// 11. Operating status
+xReady :=
+    NOT PRG_Experiment.xConfigError AND
+    NOT PRG_Experiment.xRun AND
+    (PRG_Experiment.nMinute = 0);
+
+xRunning :=
+    PRG_Experiment.xRun AND
+    NOT PRG_Experiment.xFinished;
+
+xPaused :=
+    NOT PRG_Experiment.xRun AND
+    NOT PRG_Experiment.xFinished AND
+    (PRG_Experiment.nMinute &gt; 0);</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Diagnostics
+VAR
+    xAckPB : BOOL;
+
+    fbAck : R_TRIG;
+    fbNewAlarm : R_TRIG;
+
+    xConfigFault : BOOL;
+    xCapacityAlarm : BOOL;
+    xDemandAlarm : BOOL;
+    xMeterAlarm : BOOL;
+    xBalanceAlarm : BOOL;
+    xIncompleteAlarm : BOOL;
+
+    xAnyAlarm : BOOL;
+    xAlarmLatched : BOOL;
+
+    nAlarmEpisodes : DINT;
+    iAlarmCode : INT;
+
+    xReady : BOOL;
+    xRunning : BOOL;
+    xPaused : BOOL;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+</project>

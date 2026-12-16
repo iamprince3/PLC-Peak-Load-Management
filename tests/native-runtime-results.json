@@ -1,0 +1,174 @@
+{
+  "nominal_700kW": {
+    "rAdaptiveReductionPct": "17.6470585",
+    "Priority": {
+      "rPeakKW": "695",
+      "rCompletionPct": "100.000107",
+      "rPendingKWh": "0",
+      "xInfeasible": "FALSE",
+      "nPendingTotal": "0",
+      "rDemandKW": "460",
+      "rRequestedKWh": "577.499634",
+      "rDeliveredKWh": "577.500244"
+    },
+    "Adaptive": {
+      "rPeakKW": "700",
+      "rCompletionPct": "100.000023",
+      "rPendingKWh": "0",
+      "xInfeasible": "FALSE",
+      "nPendingTotal": "0",
+      "rDemandKW": "305",
+      "rRequestedKWh": "577.499634",
+      "rDeliveredKWh": "577.499756"
+    },
+    "rActiveLimitKW": "700",
+    "nMinute": "60",
+    "rPriorityReductionPct": "18.2352943",
+    "xConfigError": "FALSE",
+    "alarmCode": "0",
+    "xFinished": "TRUE",
+    "Baseline": {
+      "rPeakKW": "850",
+      "rCompletionPct": "100",
+      "rPendingKWh": "0",
+      "xInfeasible": "FALSE",
+      "nPendingTotal": "0",
+      "rDemandKW": "305",
+      "rRequestedKWh": "577.499634",
+      "rDeliveredKWh": "577.499634"
+    },
+    "xAllBalancesOK": "TRUE"
+  },
+  "simulation_login": true,
+  "target": "local CODESYS software simulation only",
+  "samples": [
+    [
+      "12",
+      "850",
+      "695",
+      "695"
+    ],
+    [
+      "20",
+      "305",
+      "460",
+      "700"
+    ],
+    [
+      "28",
+      "305",
+      "460",
+      "305"
+    ],
+    [
+      "36",
+      "850",
+      "695",
+      "700"
+    ],
+    [
+      "44",
+      "850",
+      "695",
+      "700"
+    ],
+    [
+      "52",
+      "305",
+      "460",
+      "365"
+    ],
+    [
+      "60",
+      "305",
+      "460",
+      "305"
+    ],
+    [
+      "60",
+      "305",
+      "460",
+      "305"
+    ]
+  ],
+  "checks": [
+    {
+      "observation": 0,
+      "passed": true,
+      "case": "RESET clears minute"
+    },
+    {
+      "observation": 1,
+      "passed": true,
+      "case": "Held STEP advances one virtual minute"
+    },
+    {
+      "observation": 0,
+      "passed": true,
+      "case": "RESET clears minute"
+    },
+    {
+      "observation": "60",
+      "passed": true,
+      "case": "Nominal START reaches minute 60 with balanced energy and no alarm"
+    },
+    {
+      "observation": [
+        "850",
+        "577.499634"
+      ],
+      "passed": true,
+      "case": "Baseline reference peak and energy"
+    },
+    {
+      "observation": [
+        "695",
+        "700"
+      ],
+      "passed": true,
+      "case": "Managed peak at or below nominal limit and no backlog"
+    },
+    {
+      "observation": 0,
+      "passed": true,
+      "case": "RESET clears minute"
+    },
+    {
+      "observation": [
+        14,
+        14
+      ],
+      "passed": true,
+      "case": "STOP holds the virtual clock"
+    },
+    {
+      "observation": 0,
+      "passed": true,
+      "case": "RESET clears minute"
+    },
+    {
+      "observation": [
+        0,
+        10
+      ],
+      "passed": true,
+      "case": "Zero limit blocks START and raises alarm 10"
+    },
+    {
+      "observation": 0,
+      "passed": true,
+      "case": "RESET clears minute"
+    },
+    {
+      "observation": [
+        1,
+        20,
+        "TRUE",
+        "TRUE"
+      ],
+      "passed": true,
+      "case": "250 kW is below protected load; capacity alarm 20"
+    }
+  ],
+  "simulation_enabled": true
+}

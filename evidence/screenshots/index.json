@@ -1,0 +1,173 @@
+[
+  {
+    "image": "01-project-created.webp",
+    "description": "CODESYS project and virtual target created.",
+    "dimensions_px": [
+      1146,
+      1076
+    ],
+    "sha256": "5d0db5c1abaa7aa8ec1236b9983a70e08bbdf611b017d4ef358b955e02ec711a"
+  },
+  {
+    "image": "02-initial-demand-watch.webp",
+    "description": "Initial instantaneous meter calculation and over-limit flag.",
+    "dimensions_px": [
+      1146,
+      1078
+    ],
+    "sha256": "3ae0c6faba82898538ee98522866661cf0a143bbc984501a47f9cf221b151897"
+  },
+  {
+    "image": "03-meter-validation.webp",
+    "description": "Expanded meter watch and validity state in simulation.",
+    "dimensions_px": [
+      1143,
+      1078
+    ],
+    "sha256": "826b13e95be9f8eefb722dc028414ca42218c9d27d586d5cf768987905d26529"
+  },
+  {
+    "image": "04-scenario-inspection.webp",
+    "description": "Developing scenario backlog and energy bookkeeping.",
+    "dimensions_px": [
+      1141,
+      1078
+    ],
+    "sha256": "59139bc082100be558470ef930a85a4ba1e3e7078e53f0d68de7b079ff521de3"
+  },
+  {
+    "image": "05-ladder-edge-start.webp",
+    "description": "First Ladder Logic rising-edge rung under construction.",
+    "dimensions_px": [
+      1143,
+      1078
+    ],
+    "sha256": "e73422572d16f2693ca3bef60fafc41d0efa486712b8375a06d6e6ec86027ded"
+  },
+  {
+    "image": "06-ladder-seal-in-draft.webp",
+    "description": "Draft START and STEP edges and unfinished seal-in network.",
+    "dimensions_px": [
+      1137,
+      1053
+    ],
+    "sha256": "3a68e56def1f4a1c78b31ea464b53c80f7f414e790a8eb24189abd9bb330926b"
+  },
+  {
+    "image": "07-command-wiring-errors.webp",
+    "description": "Earlier compiler diagnostics during command integration; not the release build.",
+    "dimensions_px": [
+      1131,
+      1078
+    ],
+    "sha256": "d3cd99b1c9b7dfa54a8fd0b2297e2a7f5790645a023396aa6afd1bf36b295c01"
+  },
+  {
+    "image": "08-hmi-control-strip.webp",
+    "description": "Early native HMI button layout.",
+    "dimensions_px": [
+      1150,
+      1078
+    ],
+    "sha256": "38f891f3cf2405cd9679d38ced655430a18faf92b511cb7388b3e487c0e1cb07"
+  },
+  {
+    "image": "09-hmi-editor-diagnostics.webp",
+    "description": "Earlier HMI layout and build troubleshooting.",
+    "dimensions_px": [
+      1088,
+      1036
+    ],
+    "sha256": "8d8c9cbd631f6ca62d394f0a5a51071ea29bfb77abc111fb3bd842e837a496a7"
+  },
+  {
+    "image": "10-trace-configuration.webp",
+    "description": "Native TRACE_PeakDemand setup dialog.",
+    "dimensions_px": [
+      1127,
+      772
+    ],
+    "sha256": "fe568ec6f13091a112a7277d922679bef09f030d826acb07272339d0842b3654"
+  },
+  {
+    "image": "11-hmi-minute-zero.webp",
+    "description": "Native HMI at minute 0 with zero scenario results.",
+    "dimensions_px": [
+      1140,
+      1078
+    ],
+    "sha256": "fb460d16482080ed534dabd4431f93a25a4086241bb01174fffcaad0dbab957e"
+  },
+  {
+    "image": "12-trace-idle.webp",
+    "description": "Early native Trace capture before the experiment; simulated limit line visible.",
+    "dimensions_px": [
+      1135,
+      1078
+    ],
+    "sha256": "9ee9a8c7c33a0cfa62c6f6e6dfa91aaef20e144a6429c4f52032e503bf27cc79"
+  },
+  {
+    "image": "13-hmi-start-troubleshooting.webp",
+    "description": "Native HMI at minute 0 while troubleshooting START.",
+    "dimensions_px": [
+      1140,
+      1078
+    ],
+    "sha256": "ff331b513bdee098038df8ca5ae034635eac25e91c54753d27af2a843651f80c"
+  },
+  {
+    "image": "14-ladder-offline-networks.webp",
+    "description": "Three visible operator networks in the offline Ladder editor.",
+    "dimensions_px": [
+      1137,
+      1078
+    ],
+    "sha256": "cd18314925d230f3fbefa46aded76023e75bdd0aa89ef55bcb126630ac14c1b0"
+  },
+  {
+    "image": "15-ladder-online-seal-in.webp",
+    "description": "Online Ladder Logic with the run command and contacts visible.",
+    "dimensions_px": [
+      1145,
+      1078
+    ],
+    "sha256": "217f5b27ed188249e6b58c94b724865194b882d12f69b91097664e245ec4c586"
+  },
+  {
+    "image": "16-hmi-earlier-final.webp",
+    "description": "Earlier run reached minute 60, showing 563.33 kWh and repeated panel results.",
+    "dimensions_px": [
+      1127,
+      1078
+    ],
+    "sha256": "ab2cc533d3033a1f0ae30ad625f834f63fcbfc5909f9df202f4c60790a8e955e"
+  },
+  {
+    "image": "17-experiment-watch.webp",
+    "description": "Earlier scheduler watch with finished and balance flags; historical debug evidence.",
+    "dimensions_px": [
+      1143,
+      1078
+    ],
+    "sha256": "3cc6be6580b1762ae415b6e46a6ede8ffdda1e3cc1c91c15865d18673db5b495"
+  },
+  {
+    "image": "18-trace-final-steady-interval.webp",
+    "description": "Native Trace of a steady interval; it does not contain a complete 60-minute transient.",
+    "dimensions_px": [
+      1142,
+      1078
+    ],
+    "sha256": "e93b7eb3e872d5a71d80fc13daa481fdaa3cd8661839269c4be5b872423ef547"
+  },
+  {
+    "image": "19-hmi-final-60-min.webp",
+    "description": "Final supplied native HMI: 60/60, 700 kW limit, 850 kW displayed peak, 577.50 kWh, 100% displayed completion, alarm code 0. The displayed scenario values match; this is not separate proof for all three scenarios.",
+    "dimensions_px": [
+      1140,
+      1078
+    ],
+    "sha256": "1825eedf6f08842f77c73f5828a34dafb936b340c1672f20e8eba218093aba94"
+  }
+]
