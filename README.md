@@ -1,3 +1,17 @@
+![PLC PEAK LOAD | Engineering case study](assets/showcase/cover.png)
+
+[Watch the MP4](assets/showcase/scenario-evidence.mp4) · [View animated GIF](assets/showcase/scenario-evidence.gif) · [Read the technical report](docs/PLC_Peak_Load_Management_Technical_Report.pdf) · [Browse source screenshots](evidence/screenshots/README.md) · [Inspect validation](tests/README.md) · [Development process](assets/showcase/PROCESS.md)
+
+[![Open the PLC PEAK LOAD demo](evidence/screenshots/19-hmi-final-60-min.webp)](assets/showcase/scenario-evidence.mp4)
+
+This short loop uses original CODESYS screenshots. It is not a live recording; compare policy peaks using the recorded native assertions, not the repeated baseline fields on the HMI.
+
+### Evidence at a glance
+
+- 20 virtual loads across a 60-minute scenario.
+- Verified peaks: 850 / 695 / 700 kW.
+- Software simulation only; no utility billing claim.
+
 # PLC Peak Load Management
 
 **A CODESYS simulation of industrial demand control**  
