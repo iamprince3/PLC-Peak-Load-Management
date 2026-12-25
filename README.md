@@ -6,6 +6,8 @@
 
 This short loop uses original CODESYS screenshots. It is not a live recording; compare policy peaks using the recorded native assertions, not the repeated baseline fields on the HMI.
 
+[Restore the native project and verify checksums](RESTORE.md)
+
 ### Evidence at a glance
 
 - 20 virtual loads across a 60-minute scenario.
@@ -75,4 +77,4 @@ The [chronological gallery](evidence/screenshots/README.md) includes the origina
 
 This is a **software-only academic simulation**. It uses synthetic loads and no physical PLC, meters, measured tariffs, or utility billing data. It does not claim global scheduling optimality, a hard cap below must-run demand, device commissioning, or industrial safety validation. A fixed 15-minute average is not a rolling billing-demand calculation. The native HMI binding issue and the limited captured Trace interval are retained and documented rather than hidden.
 
-
+**License:** [MIT for original software](LICENSE); [scope and third-party rights](LICENSE-SCOPE.md).
